@@ -1,6 +1,22 @@
-# Repository Architecture
+# Call Compliance
 
-## System Components
+A customer asks, “Is this call being recorded?” A transcript search finds the right words. Should the agent get credit for a recording disclosure?
+
+[**Try the evidence review demo**](https://aniketqxp.github.io/call-review/) · No setup or account required
+
+Switch from **Exact match** to **Wrong speaker**. The quoted words still appear at the cited time, but the caller said them. **Wrong time** shows a different failure where the right words point to the wrong part of the call.
+
+The standalone demo uses a synthetic transcript and four fixed examples. It illustrates evidence checking without uploading audio or running a model. Matching a quotation is only one part of judging compliance.
+
+## How the team project works
+
+1. Transcribe recorded calls into segments with timestamps.
+2. Evaluate the conversation against a rubric and link proposed findings to transcript evidence.
+3. Inspect the findings alongside synchronized audio in the review dashboard.
+
+## Repository architecture
+
+### System components
 
 * **backend/**: Core FastAPI application container. Manages database transactions, coordinates downstream model inferences, and handles analytics dashboard data payloads.
 * **frontend/**: Client-side React and Tailwind CSS single-page web application. Provides dashboard views, processing state polling, and synchronized audio playback interfaces.
@@ -8,7 +24,7 @@
 
 ---
 
-## Directory Tree Layout
+### Directory tree
 
 ```text
 .
